@@ -104,6 +104,7 @@ const RegisterScreen = ({ navigation }) => {
 
         <View style={styles.form}>
           <CustomInput
+          title="Nombre Completo"
             label="Nombre completo"
             value={formData.name}
             onChangeText={(value) => handleChange('name', value)}
@@ -113,6 +114,7 @@ const RegisterScreen = ({ navigation }) => {
           />
 
           <CustomInput
+          title="Email"
             label="Email"
             value={formData.email}
             onChangeText={(value) => handleChange('email', value)}
@@ -123,6 +125,7 @@ const RegisterScreen = ({ navigation }) => {
           />
 
           <CustomInput
+          title="Contraseña"
             label="Contraseña"
             value={formData.password}
             onChangeText={(value) => handleChange('password', value)}
@@ -133,6 +136,7 @@ const RegisterScreen = ({ navigation }) => {
           />
 
           <CustomInput
+          title="Confirmar contraseña"
             label="Confirmar contraseña"
             value={formData.confirmPassword}
             onChangeText={(value) => handleChange('confirmPassword', value)}

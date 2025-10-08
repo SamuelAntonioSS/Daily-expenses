@@ -84,6 +84,7 @@ const LoginScreen = ({ navigation }) => {
 
         <View style={styles.form}>
           <CustomInput
+          title="Email"
             label="Email"
             value={formData.email}
             onChangeText={(value) => handleChange('email', value)}
@@ -94,6 +95,7 @@ const LoginScreen = ({ navigation }) => {
           />
 
           <CustomInput
+          title="Contraseña"
             label="Contraseña"
             value={formData.password}
             onChangeText={(value) => handleChange('password', value)}

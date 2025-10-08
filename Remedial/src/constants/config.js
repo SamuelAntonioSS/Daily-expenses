@@ -1,9 +1,9 @@
 // Cambia esta URL por tu IP local cuando uses Expo Go
 // Para encontrar tu IP: ipconfig (Windows) o ifconfig (Mac/Linux)
-export const API_URL = 'http://192.168.1.X:4000/api'; // CAMBIA LA X por tu IP
+//export const API_URL = 'http://192.168.1.X:4000/api'; // CAMBIA LA X por tu IP
 
 // O si usas el emulador de Android Studio:
-// export const API_URL = 'http://10.0.2.2:4000/api';
+export const API_URL = 'http://10.10.1.8:4000/api';
 
 export const STORAGE_KEYS = {
   TOKEN: '@expense_tracker_token',
