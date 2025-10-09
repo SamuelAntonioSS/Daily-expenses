@@ -11,7 +11,7 @@ const dashboardController = {};
 dashboardController.getSummary = async (req, res) => {
   try {
     const { startDate, endDate } = req.query;
-    const query = { user: req.user.id };
+    const query = {};
 
     // Aplicar filtro de fechas si se proporciona
     if (startDate || endDate) {
@@ -58,7 +58,7 @@ dashboardController.getSummary = async (req, res) => {
 dashboardController.getByCategory = async (req, res) => {
   try {
     const { startDate, endDate, type } = req.query;
-    const query = { user: req.user.id };
+    const query = {}; // ✅ QUITAMOS: user: req.user.id
 
     // Aplicar filtro de fechas
     if (startDate || endDate) {
@@ -162,14 +162,14 @@ dashboardController.getMonthlyTrend = async (req, res) => {
     const currentYear = year ? parseInt(year) : new Date().getFullYear();
 
     const query = {
-      user: req.user.id,
+      // ✅ QUITAMOS: user: req.user.id
       date: {
         $gte: new Date(`${currentYear}-01-01`),
         $lte: new Date(`${currentYear}-12-31`)
       }
     };
 
-     // Gastos mensuales
+    // Gastos mensuales
     const monthlyExpenses = await Expense.aggregate([
       { $match: query },
       {
@@ -237,7 +237,7 @@ dashboardController.getRecentTransactions = async (req, res) => {
     const limitNum = parseInt(limit);
 
     // Obtener gastos recientes
-    const recentExpenses = await Expense.find({ user: req.user.id })
+    const recentExpenses = await Expense.find({})
       .populate("category", "name type icon color")
       .select("-__v")
       .sort({ date: -1 })
@@ -245,7 +245,7 @@ dashboardController.getRecentTransactions = async (req, res) => {
       .lean();
 
     // Obtener ingresos recientes
-    const recentIncomes = await Income.find({ user: req.user.id })
+    const recentIncomes = await Income.find({})
       .populate("category", "name type icon color")
       .select("-__v")
       .sort({ date: -1 })

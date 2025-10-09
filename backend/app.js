@@ -3,12 +3,10 @@ import cors from "cors";
 import morgan from "morgan";
 
 // Importar rutas
-import authRoutes from "./src/routes/auth.routes.js";
-import userRoutes from "./src/routes/user.routes.js";
 import categoryRoutes from "./src/routes/category.routes.js";
 import expenseRoutes from "./src/routes/expense.routes.js";
-import incomeRoutes from "./src/routes/income.routes.js";  // ✅ Corregido: era "ncome"
-import dashboardRoutes from "./src/routes/dashboard.routes.js";  // ✅ Corregido: faltaba el archivo
+import incomeRoutes from "./src/routes/income.routes.js";
+import dashboardRoutes from "./src/routes/dashboard.routes.js";
 import reportRoutes from "./src/routes/report.routes.js";
 
 const app = express();
@@ -25,8 +23,6 @@ app.get("/", (req, res) => {
     message: "🚀 API de Control de Gastos",
     version: "1.0.0",
     endpoints: {
-      auth: "/api/auth",
-      users: "/api/users",
       categories: "/api/categories",
       expenses: "/api/expenses",
       incomes: "/api/incomes",
@@ -37,8 +33,8 @@ app.get("/", (req, res) => {
 });
 
 // Rutas
-app.use("/api/auth", authRoutes);
-app.use("/api/users", userRoutes);
+// ❌ ELIMINAR: app.use("/api/auth", authRoutes);
+// ❌ ELIMINAR: app.use("/api/users", userRoutes);
 app.use("/api/categories", categoryRoutes);
 app.use("/api/expenses", expenseRoutes);
 app.use("/api/incomes", incomeRoutes);

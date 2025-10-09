@@ -1,11 +1,11 @@
 import { Router } from "express";
 import userController from "../controller/userController.js";
-import { authenticateToken } from "../middlewares/auth.middleware.js";
+//import { authenticateToken } from "../middlewares/auth.middleware.js";
 
 const router = Router();
 
 // Todas las rutas requieren autenticación
-router.use(authenticateToken);
+
 
 // GET /api/users/profile - Obtener perfil
 router.get("/profile", userController.getProfile);

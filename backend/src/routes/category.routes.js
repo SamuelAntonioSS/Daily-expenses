@@ -1,11 +1,11 @@
 import { Router } from "express";
 import categoryController from "../controller/categoryController.js";
-import { authenticateToken } from "../middlewares/auth.middleware.js";
+//import { authenticateToken } from "../middlewares/auth.middleware.js";
 
 const router = Router();
 
 // Todas las rutas requieren autenticación
-router.use(authenticateToken);
+
 
 // GET /api/categories - Obtener todas las categorías
 router.get("/", categoryController.getCategories);

@@ -1,11 +1,11 @@
 import { Router } from "express";
 import dashboardController from "../controller/dashboardController.js";
-import { authenticateToken } from "../middlewares/auth.middleware.js";
+//import { authenticateToken } from "../middlewares/auth.middleware.js";
 
 const router = Router();
 
 // Todas las rutas requieren autenticación
-router.use(authenticateToken);
+
 
 // GET /api/dashboard/summary - Obtener resumen general
 router.get("/summary", dashboardController.getSummary);

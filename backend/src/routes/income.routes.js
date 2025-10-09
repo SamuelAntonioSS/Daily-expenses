@@ -1,11 +1,11 @@
 import { Router } from "express";
 import incomeController from "../controller/incomeController.js";
-import { authenticateToken } from "../middlewares/auth.middleware.js";
+//import { authenticateToken } from "../middlewares/auth.middleware.js";
 
 const router = Router();
 
 // Todas las rutas requieren autenticación
-router.use(authenticateToken);
+
 
 // GET /api/incomes - Obtener todos los ingresos
 router.get("/", incomeController.getIncomes);

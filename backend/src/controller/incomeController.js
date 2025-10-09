@@ -4,11 +4,11 @@ const incomeController = {};
 
 /**
  * GET /api/incomes
- * Obtiene todos los ingresos del usuario autenticado con filtros opcionales
+ * Obtiene todos los ingresos con filtros opcionales
  */
 incomeController.getIncomes = async (req, res) => {
   try {
-    const query = { user: req.user.id };
+    const query = {};
 
     const { category, startDate, endDate, minAmount, maxAmount, search } = req.query;
 
@@ -55,9 +55,9 @@ incomeController.getIncomes = async (req, res) => {
  */
 incomeController.getIncomeById = async (req, res) => {
   try {
+    // ✅ QUITAMOS: user: req.user.id
     const income = await Income.findOne({
-      _id: req.params.id,
-      user: req.user.id
+      _id: req.params.id
     }).populate("category", "name type icon color").select("-__v");
 
     if (!income) {
@@ -80,7 +80,6 @@ incomeController.createIncome = async (req, res) => {
     const { amount, description, category, date, source } = req.body;
 
     const income = new Income({
-      user: req.user.id,
       amount,
       description,
       category,
@@ -109,8 +108,9 @@ incomeController.updateIncome = async (req, res) => {
   try {
     const { amount, description, category, date, source } = req.body;
 
+    // ✅ QUITAMOS: user: req.user.id del query
     const income = await Income.findOneAndUpdate(
-      { _id: req.params.id, user: req.user.id },
+      { _id: req.params.id },
       { amount, description, category, date, source },
       { new: true, runValidators: true }
     ).populate("category", "name type icon color").select("-__v");
@@ -135,9 +135,9 @@ incomeController.updateIncome = async (req, res) => {
  */
 incomeController.deleteIncome = async (req, res) => {
   try {
+    // ✅ QUITAMOS: user: req.user.id del query
     const income = await Income.findOneAndDelete({
-      _id: req.params.id,
-      user: req.user.id
+      _id: req.params.id
     });
 
     if (!income) {

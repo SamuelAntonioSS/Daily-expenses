@@ -1,6 +1,6 @@
-import { Router } from "express";
+/*import { Router } from "express";
 import authController from "../controller/authController.js";
-import { authenticateToken } from "../middlewares/auth.middleware.js";
+//import { authenticateToken } from "../middlewares/auth.middleware.js";
 
 const router = Router();
 
@@ -13,4 +13,4 @@ router.post("/login", authController.login);
 // GET /api/auth/verify - Verificar token
 router.get("/verify", authenticateToken, authController.verify);
 
-export default router;
+export default router;*/

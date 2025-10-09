@@ -4,11 +4,11 @@ const expenseController = {};
 
 /**
  * GET /api/expenses
- * Obtiene todos los gastos del usuario autenticado con filtros opcionales
+ * Obtiene todos los gastos con filtros opcionales
  */
 expenseController.getExpenses = async (req, res) => {
   try {
-    const query = { user: req.user.id };
+    const query = {};
 
     const { category, startDate, endDate, minAmount, maxAmount, search } = req.query;
 
@@ -56,8 +56,7 @@ expenseController.getExpenses = async (req, res) => {
 expenseController.getExpenseById = async (req, res) => {
   try {
     const expense = await Expense.findOne({
-      _id: req.params.id,
-      user: req.user.id
+      _id: req.params.id
     }).populate("category", "name type icon color").select("-__v");
 
     if (!expense) {
@@ -80,7 +79,6 @@ expenseController.createExpense = async (req, res) => {
     const { amount, description, category, date, paymentMethod } = req.body;
 
     const expense = new Expense({
-      user: req.user.id,
       amount,
       description,
       category,
@@ -109,8 +107,9 @@ expenseController.updateExpense = async (req, res) => {
   try {
     const { amount, description, category, date, paymentMethod } = req.body;
 
+    // ✅ QUITAMOS: user: req.user.id del query
     const expense = await Expense.findOneAndUpdate(
-      { _id: req.params.id, user: req.user.id },
+      { _id: req.params.id },
       { amount, description, category, date, paymentMethod },
       { new: true, runValidators: true }
     ).populate("category", "name type icon color").select("-__v");
@@ -135,9 +134,9 @@ expenseController.updateExpense = async (req, res) => {
  */
 expenseController.deleteExpense = async (req, res) => {
   try {
+    // ✅ QUITAMOS: user: req.user.id del query
     const expense = await Expense.findOneAndDelete({
-      _id: req.params.id,
-      user: req.user.id
+      _id: req.params.id
     });
 
     if (!expense) {

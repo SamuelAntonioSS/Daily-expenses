@@ -10,7 +10,7 @@ const reportController = {};
 reportController.getDetailedReport = async (req, res) => {
   try {
     const { startDate, endDate, category, type } = req.query;
-    const query = { user: req.user.id };
+    const query = { };
 
     // Filtros de fecha
     if (startDate || endDate) {

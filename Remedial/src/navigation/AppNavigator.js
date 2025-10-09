@@ -4,12 +4,6 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { Ionicons } from '@expo/vector-icons';
 import { COLORS } from '../constants/colors';
-import { useAuth } from '../context/AuthContext';
-import LoadingScreen from '../components/LoadingScreen';
-
-// Auth Screens
-import LoginScreen from '../screens/auth/LoginScreen';
-import RegisterScreen from '../screens/auth/RegisterScreen';
 
 // Main Screens
 import DashboardScreen from '../screens/dashboard/DashboardScreen';
@@ -115,7 +109,7 @@ const MainTabs = () => {
   );
 };
 
-// Stack principal de la app autenticada
+// Stack principal de la app
 const MainStack = () => {
   return (
     <Stack.Navigator screenOptions={{ headerShown: false }}>
@@ -130,27 +124,11 @@ const MainStack = () => {
   );
 };
 
-// Stack de autenticación
-const AuthStack = () => {
-  return (
-    <Stack.Navigator screenOptions={{ headerShown: false }}>
-      <Stack.Screen name="Login" component={LoginScreen} />
-      <Stack.Screen name="Register" component={RegisterScreen} />
-    </Stack.Navigator>
-  );
-};
-
-// Navegador principal
+// Navegador principal (sin autenticación)
 const AppNavigator = () => {
-  const { isAuthenticated, loading } = useAuth();
-
-  if (loading) {
-    return <LoadingScreen />;
-  }
-
   return (
     <NavigationContainer>
-      {isAuthenticated ? <MainStack /> : <AuthStack />}
+      <MainStack />
     </NavigationContainer>
   );
 };

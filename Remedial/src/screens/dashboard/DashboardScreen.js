@@ -11,16 +11,13 @@ import { StatusBar } from 'expo-status-bar';
 import { Ionicons } from '@expo/vector-icons';
 import { useFocusEffect } from '@react-navigation/native';
 import { COLORS } from '../../constants/colors';
-import { useAuth } from '../../context/AuthContext';
 import { dashboardService } from '../../services/dashboardService';
 import SummaryCard from '../../components/SummaryCard';
 import TransactionCard from '../../components/TransactionCard';
 import LoadingScreen from '../../components/LoadingScreen';
 import EmptyState from '../../components/EmptyState';
-import { getInitials } from '../../utils/formatters';
 
 const DashboardScreen = ({ navigation }) => {
-  const { user } = useAuth();
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [summary, setSummary] = useState({
@@ -74,15 +71,13 @@ const DashboardScreen = ({ navigation }) => {
       <View style={styles.header}>
         <View>
           <Text style={styles.greeting}>Hola,</Text>
-          <Text style={styles.userName}>{user?.name || 'Usuario'}</Text>
+          <Text style={styles.userName}>Ricardo</Text>
         </View>
         <TouchableOpacity
           style={styles.profileButton}
           onPress={() => navigation.navigate('Profile')}
         >
-          <Text style={styles.profileInitials}>
-            {getInitials(user?.name || 'U')}
-          </Text>
+          <Text style={styles.profileInitials}>U</Text>
         </TouchableOpacity>
       </View>
 
