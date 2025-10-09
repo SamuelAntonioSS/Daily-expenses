@@ -3,7 +3,7 @@
 //export const API_URL = 'http://192.168.1.X:4000/api'; // CAMBIA LA X por tu IP
 
 // O si usas el emulador de Android Studio:
-export const API_URL = 'http://192.168.0.12:4000/api';
+export const API_URL = 'https://daily-expenses-ncpz.onrender.com/api';
 
 export const STORAGE_KEYS = {
   TOKEN: '@expense_tracker_token',

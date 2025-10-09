@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import {
   View,
   Text,
@@ -12,6 +12,7 @@ import {
 import { StatusBar } from 'expo-status-bar';
 import { Ionicons } from '@expo/vector-icons';
 import { LineChart, PieChart, BarChart } from 'react-native-chart-kit';
+import { useFocusEffect } from '@react-navigation/native';
 import { COLORS } from '../../constants/colors';
 import { dashboardService } from '../../services/dashboardService';
 import LoadingScreen from '../../components/LoadingScreen';
@@ -22,7 +23,6 @@ const screenWidth = Dimensions.get('window').width;
 const ReportsScreen = ({ navigation }) => {
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
-  const [selectedPeriod, setSelectedPeriod] = useState('month'); // month, year
   const [summary, setSummary] = useState({
     totalExpenses: 0,
     totalIncomes: 0,
@@ -55,9 +55,20 @@ const ReportsScreen = ({ navigation }) => {
     }
   };
 
+  // ✅ Se ejecuta la primera vez
   useEffect(() => {
     fetchData();
   }, []);
+
+  // ✅ Se ejecuta cada vez que vuelves a esta pantalla
+  useFocusEffect(
+    useCallback(() => {
+      // Solo actualiza si ya no está cargando inicialmente
+      if (!loading) {
+        fetchData();
+      }
+    }, [loading])
+  );
 
   const onRefresh = () => {
     setRefreshing(true);
@@ -201,40 +212,7 @@ const ReportsScreen = ({ navigation }) => {
           </View>
         </View>
 
-        {/* Tendencia Mensual */}
-        {monthlyTrend.length > 0 && (
-          <View style={styles.chartContainer}>
-            <View style={styles.chartHeader}>
-              <Text style={styles.chartTitle}>Tendencia Mensual</Text>
-              <Ionicons name="trending-up" size={24} color={COLORS.primary} />
-            </View>
-            <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-              <LineChart
-                data={lineChartData}
-                width={screenWidth * 1.2}
-                height={220}
-                chartConfig={chartConfig}
-                bezier
-                style={styles.chart}
-                withInnerLines={false}
-                withOuterLines={true}
-                withVerticalLabels={true}
-                withHorizontalLabels={true}
-              />
-            </ScrollView>
-            <View style={styles.legend}>
-              <View style={styles.legendItem}>
-                <View style={[styles.legendDot, { backgroundColor: COLORS.expense }]} />
-                <Text style={styles.legendText}>Gastos</Text>
-              </View>
-              <View style={styles.legendItem}>
-                <View style={[styles.legendDot, { backgroundColor: COLORS.success }]} />
-                <Text style={styles.legendText}>Ingresos</Text>
-              </View>
-            </View>
-          </View>
-        )}
-
+       
         {/* Gastos por Categoría (Pie Chart) */}
         {pieChartData.length > 0 && (
           <View style={styles.chartContainer}>

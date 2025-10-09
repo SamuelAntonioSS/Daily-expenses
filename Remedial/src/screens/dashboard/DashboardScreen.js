@@ -77,7 +77,7 @@ const DashboardScreen = ({ navigation }) => {
           style={styles.profileButton}
           onPress={() => navigation.navigate('Profile')}
         >
-          <Text style={styles.profileInitials}>U</Text>
+          <Text style={styles.profileInitials}>R</Text>
         </TouchableOpacity>
       </View>
 
